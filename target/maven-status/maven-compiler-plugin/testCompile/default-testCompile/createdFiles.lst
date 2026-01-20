@@ -1,0 +1,17 @@
+com/concurrency/learning/concepts/producer_consumer/ProducerConsumerExerciseTest.class
+com/concurrency/learning/concepts/performance/PerformanceExerciseTest.class
+com/concurrency/learning/concepts/atomic_cas/AtomicExerciseTest.class
+com/concurrency/learning/concepts/executors/ExecutorsExerciseTest.class
+com/concurrency/learning/concepts/thread_confinement/ThreadConfinementExerciseTest.class
+com/concurrency/learning/concepts/virtual_threads/VirtualThreadsExerciseTest.class
+com/concurrency/learning/concepts/concurrent_collections/ConcurrentCollectionsExerciseTest.class
+com/concurrency/learning/concepts/completable_future/CompletableFutureExerciseTest.class
+com/concurrency/learning/integrated/IntegratedExerciseTest.class
+com/concurrency/learning/BaseExerciseTest.class
+com/concurrency/learning/concepts/volatile_jmm/VolatileExerciseTest.class
+com/concurrency/learning/concepts/deadlock/DeadlockExerciseTest.class
+com/concurrency/learning/concepts/blocking_queues/BlockingQueuesExerciseTest.class
+com/concurrency/learning/concepts/synchronization/SynchronizationExerciseTest.class
+com/concurrency/learning/concepts/fork_join/ForkJoinExerciseTest.class
+com/concurrency/learning/concepts/locks/LocksExerciseTest.class
+com/concurrency/learning/concepts/threads/ThreadExerciseTest.class
