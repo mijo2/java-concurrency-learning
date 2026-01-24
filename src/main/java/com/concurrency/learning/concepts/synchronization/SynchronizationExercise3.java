@@ -35,14 +35,10 @@ import java.util.*;
 @Service
 public class SynchronizationExercise3 {
 
-    /**
-     * TODO: Complete this message queue implementation
-     * 
-     * REQUIREMENTS:
-     * 1. Implement put() - wait if full, add message, notify
-     * 2. Implement take() - wait if empty, remove message, notify
-     * 3. Use while loops for wait conditions
-     */
+    // ═══════════════════════════════════════════════════════════════════════════
+    // YOUR IMPLEMENTATION STARTS HERE
+    // ═══════════════════════════════════════════════════════════════════════════
+
     public class MessageQueue {
         private final Queue<String> queue = new LinkedList<>();
         private final int capacity;
@@ -51,29 +47,33 @@ public class SynchronizationExercise3 {
             this.capacity = capacity;
         }
 
-        // TODO: Implement synchronized put with wait/notify
+        /**
+         * TODO: Implement put with wait/notify
+         * 
+         * Steps:
+         * 1. synchronized(this) block
+         * 2. while (queue.size() == capacity) { wait(); }
+         * 3. queue.add(message);
+         * 4. notify();
+         */
         public void put(String message) throws InterruptedException {
-            // synchronized(this) {
-            //     while (queue.size() == capacity) {
-            //         wait();  // Wait until space available
-            //     }
-            //     queue.add(message);
-            //     notify();  // Notify waiting consumers
-            // }
-            queue.add(message);  // UNSAFE - needs synchronization!
+            // TODO: Add synchronized block with wait/notify
+            queue.add(message);  // Currently NOT thread-safe!
         }
 
-        // TODO: Implement synchronized take with wait/notify
+        /**
+         * TODO: Implement take with wait/notify
+         * 
+         * Steps:
+         * 1. synchronized(this) block
+         * 2. while (queue.isEmpty()) { wait(); }
+         * 3. String msg = queue.poll();
+         * 4. notify();
+         * 5. return msg;
+         */
         public String take() throws InterruptedException {
-            // synchronized(this) {
-            //     while (queue.isEmpty()) {
-            //         wait();  // Wait until message available
-            //     }
-            //     String message = queue.poll();
-            //     notify();  // Notify waiting producers
-            //     return message;
-            // }
-            return queue.poll();  // UNSAFE - needs synchronization!
+            // TODO: Add synchronized block with wait/notify
+            return queue.poll();  // Currently NOT thread-safe!
         }
 
         public synchronized int size() {
@@ -81,57 +81,121 @@ public class SynchronizationExercise3 {
         }
     }
 
+    // ═══════════════════════════════════════════════════════════════════════════
+    // YOUR IMPLEMENTATION ENDS HERE
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 2: Complete the execute method
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    /**
+     * TODO: Create producer and consumer threads, then uncomment result code
+     */
     public ExerciseResponse execute() {
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION STARTS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        MessageQueue queue = new MessageQueue(5);
+        List<String> produced = Collections.synchronizedList(new ArrayList<>());
+        List<String> consumed = Collections.synchronizedList(new ArrayList<>());
+        int messageCount = 10;
         
-        throw new NotImplementedException(
-            "Exercise 3 not implemented. Implement the MessageQueue with wait/notify " +
-            "for thread-safe put and take operations. See docstring for details."
-        );
-        
-        // TEMPLATE CODE:
-        // 
-        // MessageQueue queue = new MessageQueue(5);
-        // List<String> produced = Collections.synchronizedList(new ArrayList<>());
-        // List<String> consumed = Collections.synchronizedList(new ArrayList<>());
-        // 
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Create and run producer and consumer threads
+        // ─────────────────────────────────────────────────────────────────────
         // Thread producer = new Thread(() -> {
-        //     for (int i = 0; i < 10; i++) {
-        //         String msg = "Message-" + i;
-        //         queue.put(msg);
-        //         produced.add(msg);
+        //     try {
+        //         for (int i = 0; i < messageCount; i++) {
+        //             String msg = "Message-" + i;
+        //             queue.put(msg);
+        //             produced.add(msg);
+        //         }
+        //     } catch (InterruptedException e) {
+        //         Thread.currentThread().interrupt();
         //     }
         // }, "Producer");
         // 
         // Thread consumer = new Thread(() -> {
-        //     for (int i = 0; i < 10; i++) {
-        //         String msg = queue.take();
-        //         consumed.add(msg);
+        //     try {
+        //         for (int i = 0; i < messageCount; i++) {
+        //             String msg = queue.take();
+        //             if (msg != null) consumed.add(msg);
+        //         }
+        //     } catch (InterruptedException e) {
+        //         Thread.currentThread().interrupt();
         //     }
         // }, "Consumer");
         // 
         // producer.start();
         // consumer.start();
-        // producer.join();
-        // consumer.join();
-        // 
-        // boolean success = produced.size() == 10 && consumed.size() == 10;
-        // 
-        // return new ExerciseResponse(...);
+        // producer.join(2000);
+        // consumer.join(2000);
         
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION ENDS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        // Remove this after implementing:
+        throw new NotImplementedException(
+            "Exercise 3: Implement put() and take() with synchronized(this), wait(), and notify(), " +
+            "then create producer and consumer threads. Finally, uncomment the result code."
+        );
+        
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Uncomment the code below after implementing
+        // ─────────────────────────────────────────────────────────────────────
+        /*
+        try {
+            Map<String, Object> result = new HashMap<>();
+            result.put("produced", produced.size());
+            result.put("consumed", consumed.size());
+            result.put("queueSize", queue.size());
+            
+            boolean success = produced.size() == messageCount && consumed.size() == messageCount;
+            
+            return new ExerciseResponse(
+                "Synchronization Exercise 3",
+                "Implement message queue with wait/notify",
+                "ADVANCED",
+                getHints(),
+                getCodeTemplate(),
+                result,
+                success,
+                success ? "Excellent! Your message queue works with wait/notify!" 
+                        : "Not all messages processed. Implement wait/notify correctly.",
+                Arrays.asList("wait()", "notify()", "while loop", "producer-consumer")
+            );
+        } catch (Exception e) {
+            throw new NotImplementedException("Exercise 3 error: " + e.getMessage());
+        }
+        */
     }
 
     private List<String> getHints() {
         return Arrays.asList(
-            "HINT 1: Use 'while (condition) { wait(); }' NOT 'if'",
-            "HINT 2: queue.size() == capacity means full, queue.isEmpty() means empty",
-            "HINT 3: Call notify() after adding/removing to wake waiting threads",
-            "HINT 4: Both put() and take() must be synchronized on same object"
+            "HINT 1: In put(): synchronized(this) { while(queue.size() == capacity) wait(); queue.add(msg); notify(); }",
+            "HINT 2: In take(): synchronized(this) { while(queue.isEmpty()) wait(); String msg = queue.poll(); notify(); return msg; }",
+            "HINT 3: Always use 'while' not 'if' for wait conditions (spurious wakeups)",
+            "HINT 4: notify() wakes up one waiting thread; notifyAll() wakes all"
         );
+    }
+
+    private String getCodeTemplate() {
+        return """
+            public void put(String message) throws InterruptedException {
+                synchronized(this) {
+                    while (queue.size() == capacity) {
+                        wait();
+                    }
+                    queue.add(message);
+                    notify();
+                }
+            }
+            
+            public String take() throws InterruptedException {
+                synchronized(this) {
+                    while (queue.isEmpty()) {
+                        wait();
+                    }
+                    String msg = queue.poll();
+                    notify();
+                    return msg;
+                }
+            }
+            """;
     }
 }

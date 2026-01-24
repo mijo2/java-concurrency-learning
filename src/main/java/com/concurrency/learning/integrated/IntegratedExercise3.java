@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.stream.*;
 
 /**
  * ╔══════════════════════════════════════════════════════════════════════════════╗
@@ -13,22 +14,17 @@ import java.util.concurrent.*;
  * ╠══════════════════════════════════════════════════════════════════════════════╣
  * ║                                                                               ║
  * ║  CONCEPTS REQUIRED:                                                           ║
- * ║  - CompletableFuture (async operations)                                      ║
- * ║  - Fork/Join (parallel processing)                                           ║
- * ║  - Virtual Threads (high-throughput I/O)                                    ║
- * ║  - Concurrent Collections (result aggregation)                              ║
+ * ║  - CompletableFuture (async operations and chaining)                         ║
+ * ║  - Parallel Streams (parallel processing)                                    ║
+ * ║  - Concurrent Collections (result aggregation)                               ║
  * ║                                                                               ║
- * ║  OBJECTIVE: Build a data processing pipeline that:                          ║
- * ║  1. Fetches data from multiple sources asynchronously (CompletableFuture)   ║
- * ║  2. Transforms data in parallel using Fork/Join                             ║
- * ║  3. Uses Virtual Threads for I/O-bound operations                           ║
- * ║  4. Aggregates results using concurrent collections                         ║
- * ║  5. Handles errors gracefully with fallbacks                                ║
+ * ║  YOUR TASK (look for the TODO sections below):                                ║
+ * ║  1. Implement fetchFromSources() using CompletableFuture                     ║
+ * ║  2. Implement transformParallel() using parallel streams                     ║
+ * ║  3. Implement aggregate() using ConcurrentHashMap                            ║
+ * ║  4. Chain them together in runPipeline()                                      ║
  * ║                                                                               ║
- * ║  PIPELINE STAGES:                                                             ║
- * ║  [Fetch Sources] → [Transform] → [Validate] → [Aggregate] → [Output]        ║
- * ║        ↓              ↓            ↓            ↓                           ║
- * ║  Virtual Threads  Fork/Join   Parallel     ConcurrentMap                    ║
+ * ║  PIPELINE: [Fetch] → [Transform] → [Aggregate]                               ║
  * ║                                                                               ║
  * ╚══════════════════════════════════════════════════════════════════════════════╝
  */
@@ -37,84 +33,171 @@ public class IntegratedExercise3 {
 
     public record DataItem(String id, String source, Map<String, Object> data) {}
 
-    /**
-     * TODO: Implement the async data pipeline
-     */
+    // ═══════════════════════════════════════════════════════════════════════════
+    // YOUR IMPLEMENTATION STARTS HERE
+    // ═══════════════════════════════════════════════════════════════════════════
+
     public class AsyncDataPipeline {
 
         /**
-         * Stage 1: Fetch data from multiple sources using Virtual Threads
-         * Use Executors.newVirtualThreadPerTaskExecutor()
+         * TODO: Fetch data from multiple sources using CompletableFuture
+         * 
+         * Steps:
+         * 1. Create a list of CompletableFutures, one per source
+         * 2. Use supplyAsync(() -> fetchData(url))
+         * 3. Use CompletableFuture.allOf() to wait for all
+         * 4. Collect results into a list
          */
-        public CompletableFuture<List<DataItem>> fetchFromSources(List<String> sourceUrls) {
-            // try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
-            //     List<CompletableFuture<DataItem>> futures = sourceUrls.stream()
-            //         .map(url -> CompletableFuture.supplyAsync(() -> fetchData(url), executor))
-            //         .toList();
-            //     
-            //     return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new))
-            //         .thenApply(v -> futures.stream()
-            //             .map(CompletableFuture::join)
-            //             .toList());
-            // }
-            
-            throw new NotImplementedException("Implement with Virtual Threads");
+        public List<DataItem> fetchFromSources(List<String> sourceUrls) {
+            // TODO: Use CompletableFuture to fetch from all sources in parallel
+            return new ArrayList<>();
         }
 
         /**
-         * Stage 2: Transform data in parallel using Fork/Join
+         * TODO: Transform data in parallel using parallel streams
+         * 
+         * Use items.parallelStream() to process in parallel
+         * Transform: add "transformed" to the data map
          */
         public List<DataItem> transformParallel(List<DataItem> items) {
-            // Use RecursiveTask to transform items in parallel
-            throw new NotImplementedException("Implement with Fork/Join");
+            // TODO: Use parallelStream() to transform items
+            return items;
         }
 
         /**
-         * Stage 3: Validate items (can use parallel stream)
-         */
-        public List<DataItem> validateParallel(List<DataItem> items) {
-            // items.parallelStream().filter(this::isValid).toList();
-            throw new NotImplementedException("Implement parallel validation");
-        }
-
-        /**
-         * Stage 4: Aggregate results into ConcurrentMap
+         * TODO: Aggregate items by source into ConcurrentHashMap
+         * 
+         * Group items by their source field
+         * Use ConcurrentHashMap and computeIfAbsent
          */
         public Map<String, List<DataItem>> aggregate(List<DataItem> items) {
-            // Use ConcurrentHashMap with computeIfAbsent
-            throw new NotImplementedException("Implement with ConcurrentHashMap");
+            // TODO: Group items by source using ConcurrentHashMap
+            return new ConcurrentHashMap<>();
         }
 
         /**
-         * Run the complete pipeline with error handling
+         * TODO: Run the complete pipeline
+         * 
+         * Chain: fetchFromSources → transformParallel → aggregate
          */
-        public CompletableFuture<Map<String, List<DataItem>>> runPipeline(List<String> sources) {
-            // return fetchFromSources(sources)
-            //     .thenApply(this::transformParallel)
-            //     .thenApply(this::validateParallel)
-            //     .thenApply(this::aggregate)
-            //     .exceptionally(ex -> {
-            //         log.error("Pipeline failed", ex);
-            //         return Collections.emptyMap();
-            //     });
-            
-            throw new NotImplementedException("Implement complete pipeline");
+        public Map<String, List<DataItem>> runPipeline(List<String> sources) {
+            // TODO: Chain the pipeline stages together
+            return Collections.emptyMap();
         }
 
+        // Helper: Simulates fetching data from a URL
         private DataItem fetchData(String url) {
-            try { Thread.sleep(100); } catch (InterruptedException e) {}
-            return new DataItem(UUID.randomUUID().toString(), url, Map.of("data", "sample"));
-        }
-
-        private boolean isValid(DataItem item) {
-            return item.data() != null && !item.data().isEmpty();
+            try { Thread.sleep(20); } catch (InterruptedException e) {}
+            return new DataItem(
+                UUID.randomUUID().toString(), 
+                url, 
+                new HashMap<>(Map.of("raw", "data from " + url))
+            );
         }
     }
 
+    // ═══════════════════════════════════════════════════════════════════════════
+    // YOUR IMPLEMENTATION ENDS HERE
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    /**
+     * TODO: Complete the execute method
+     * 
+     * 1. Implement fetchFromSources() using CompletableFuture.supplyAsync()
+     * 2. Implement transformParallel() using parallelStream()
+     * 3. Implement aggregate() using ConcurrentHashMap.computeIfAbsent()
+     * 4. Implement runPipeline() to chain all stages
+     * 5. Uncomment the code below
+     */
     public ExerciseResponse execute() {
-        throw new NotImplementedException(
-            "Integrated Exercise 3 not implemented. Build an async data pipeline " +
-            "using CompletableFuture, Fork/Join, and Virtual Threads."
+        AsyncDataPipeline pipeline = new AsyncDataPipeline();
+        List<String> sources = Arrays.asList(
+            "http://source1.com",
+            "http://source2.com",
+            "http://source3.com",
+            "http://source1.com"  // Duplicate source
         );
+        
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Uncomment the code below after implementing pipeline stages
+        // ─────────────────────────────────────────────────────────────────────
+        // Map<String, List<DataItem>> results = pipeline.runPipeline(sources);
+        
+        // Remove this line after implementing:
+        throw new NotImplementedException(
+            "Integrated Exercise 3: Implement fetchFromSources() with CompletableFuture, " +
+            "transformParallel() with parallelStream(), aggregate() with ConcurrentHashMap, " +
+            "and runPipeline() to chain them. Then uncomment the code below."
+        );
+        
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Uncomment the result code below after implementing
+        // ─────────────────────────────────────────────────────────────────────
+        /*
+        Map<String, Object> result = new HashMap<>();
+        result.put("sourceCount", sources.size());
+        result.put("uniqueSources", results.size());
+        result.put("totalItems", results.values().stream().mapToInt(List::size).sum());
+        
+        boolean success = results.size() >= 2 && 
+                         results.values().stream().mapToInt(List::size).sum() >= sources.size();
+        
+        return new ExerciseResponse(
+            "Integrated Exercise 3",
+            "Build an async data pipeline with CompletableFuture",
+            "ADVANCED",
+            getHints(),
+            getCodeTemplate(),
+            result,
+            success,
+            success ? "Data pipeline is working correctly!" 
+                    : "Pipeline incomplete. Check all stages are implemented.",
+            Arrays.asList("CompletableFuture", "parallelStream", "ConcurrentHashMap", "pipeline")
+        );
+        */
+    }
+
+    private List<String> getHints() {
+        return Arrays.asList(
+            "HINT 1: List<CompletableFuture<DataItem>> futures = urls.stream().map(url -> CompletableFuture.supplyAsync(() -> fetchData(url))).toList();",
+            "HINT 2: CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).join();",
+            "HINT 3: items.parallelStream().map(item -> transform(item)).toList();",
+            "HINT 4: map.computeIfAbsent(item.source(), k -> new CopyOnWriteArrayList<>()).add(item);"
+        );
+    }
+
+    private String getCodeTemplate() {
+        return """
+            public List<DataItem> fetchFromSources(List<String> urls) {
+                List<CompletableFuture<DataItem>> futures = urls.stream()
+                    .map(url -> CompletableFuture.supplyAsync(() -> fetchData(url)))
+                    .toList();
+                
+                CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new)).join();
+                
+                return futures.stream().map(CompletableFuture::join).toList();
+            }
+            
+            public List<DataItem> transformParallel(List<DataItem> items) {
+                return items.parallelStream()
+                    .map(item -> new DataItem(item.id(), item.source(), 
+                        new HashMap<>(item.data()) {{ put("transformed", true); }}))
+                    .toList();
+            }
+            
+            public Map<String, List<DataItem>> aggregate(List<DataItem> items) {
+                ConcurrentHashMap<String, List<DataItem>> map = new ConcurrentHashMap<>();
+                items.forEach(item -> 
+                    map.computeIfAbsent(item.source(), k -> new CopyOnWriteArrayList<>()).add(item)
+                );
+                return map;
+            }
+            
+            public Map<String, List<DataItem>> runPipeline(List<String> sources) {
+                List<DataItem> fetched = fetchFromSources(sources);
+                List<DataItem> transformed = transformParallel(fetched);
+                return aggregate(transformed);
+            }
+            """;
     }
 }

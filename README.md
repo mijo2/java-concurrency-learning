@@ -11,6 +11,30 @@ This platform provides a structured learning path for Java concurrency, combinin
 
 ---
 
+## 🚀 Getting Started
+
+### Prerequisites
+- Java 17+ (Java 21+ required for Virtual Threads exercises)
+- Maven 3.8+
+
+### Running the Application
+
+```bash
+cd java-concurrency-learning
+
+# Build the project
+mvn clean install -DskipTests
+
+# Run the application
+mvn spring-boot:run
+```
+
+### Access Points
+- **Swagger UI**: http://localhost:8080/swagger-ui.html
+- **API Docs**: http://localhost:8080/api-docs
+
+---
+
 ## 📚 Learning Sequence
 
 The concepts are organized in a progressive order. **Follow this sequence for optimal learning**:
@@ -59,30 +83,6 @@ The concepts are organized in a progressive order. **Follow this sequence for op
 
 ---
 
-## 🚀 Getting Started
-
-### Prerequisites
-- Java 21+ (required for Virtual Threads)
-- Maven 3.8+
-
-### Running the Application
-
-```bash
-cd concurrency-learning
-
-# Build the project
-mvn clean install -DskipTests
-
-# Run the application
-mvn spring-boot:run
-```
-
-### Access Points
-- **Swagger UI**: http://localhost:8080/swagger-ui.html
-- **API Docs**: http://localhost:8080/api-docs
-
----
-
 ## 📝 How to Complete Exercises
 
 ### Step 1: Learn the Concept
@@ -92,7 +92,46 @@ First, call the concept endpoint to understand the theory:
 curl http://localhost:8080/api/threads/concept
 ```
 
-This returns:
+You can also explore the concepts interactively via **Swagger UI** at http://localhost:8080/swagger-ui.html, which displays rich documentation including:
+
+> **Example: Threads & Thread Lifecycle**
+> 
+> A Thread is the smallest unit of execution within a process.
+> 
+> **Thread Lifecycle States:**
+> - **NEW** → Thread created but not started
+> - **RUNNABLE** → Thread is executing or ready to execute
+> - **BLOCKED** → Waiting to acquire a monitor lock
+> - **WAITING** → Waiting indefinitely for another thread
+> - **TIMED_WAITING** → Waiting for a specified time
+> - **TERMINATED** → Thread has completed execution
+> 
+> **Code Example:**
+> ```java
+> // Method 1: Extending Thread class
+> class MyThread extends Thread {
+>     @Override
+>     public void run() {
+>         System.out.println("Thread running: " + getName());
+>     }
+> }
+> 
+> // Method 2: Implementing Runnable (PREFERRED)
+> Thread t2 = new Thread(() -> {
+>     System.out.println("Runnable running");
+> });
+> 
+> // Start threads (NOT run()!)
+> MyThread t1 = new MyThread();
+> t1.start();
+> t2.start();
+> 
+> // Wait for completion
+> t1.join();
+> t2.join();
+> ```
+
+The API response also includes:
 - Key learning points
 - Working code examples
 - Common pitfalls
@@ -208,7 +247,7 @@ Tests run: 3, Failures: 0, Errors: 0, Skipped: 2
 ## 📁 Project Structure
 
 ```
-concurrency-learning/
+java-concurrency-learning/
 ├── pom.xml
 ├── README.md
 ├── src/

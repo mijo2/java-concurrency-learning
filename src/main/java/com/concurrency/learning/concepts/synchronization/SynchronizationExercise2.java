@@ -32,71 +32,74 @@ import java.util.concurrent.CountDownLatch;
 @Service
 public class SynchronizationExercise2 {
 
-    /**
-     * TODO: Complete this class with synchronized blocks
-     * 
-     * REQUIREMENTS:
-     * 1. Create a private final lock object
-     * 2. Use synchronized(lock) blocks in all methods
-     * 3. Ensure deposit, withdraw, and getBalance are thread-safe
-     */
+    // ═══════════════════════════════════════════════════════════════════════════
+    // YOUR IMPLEMENTATION STARTS HERE
+    // ═══════════════════════════════════════════════════════════════════════════
+
     public class BankAccount {
         private double balance;
-        // TODO: Create a private final lock object
+        // TODO: Add a private final lock object
         // private final Object lock = new Object();
 
         public BankAccount(double initialBalance) {
             this.balance = initialBalance;
         }
 
-        // TODO: Make thread-safe using synchronized block
+        /**
+         * TODO: Make thread-safe using synchronized block
+         * Use: synchronized(lock) { balance += amount; }
+         */
         public void deposit(double amount) {
-            // synchronized(lock) {
+            // TODO: Wrap in synchronized(lock) block
             if (amount > 0) {
                 balance += amount;
             }
-            // }
         }
 
-        // TODO: Make thread-safe using synchronized block
+        /**
+         * TODO: Make thread-safe using synchronized block
+         * Use: synchronized(lock) { ... }
+         */
         public boolean withdraw(double amount) {
-            // synchronized(lock) {
+            // TODO: Wrap in synchronized(lock) block
             if (amount > 0 && balance >= amount) {
                 balance -= amount;
                 return true;
             }
             return false;
-            // }
         }
 
-        // TODO: Make thread-safe using synchronized block
+        /**
+         * TODO: Make thread-safe using synchronized block
+         */
         public double getBalance() {
-            // synchronized(lock) {
+            // TODO: Wrap in synchronized(lock) block
             return balance;
-            // }
         }
     }
 
+    // ═══════════════════════════════════════════════════════════════════════════
+    // YOUR IMPLEMENTATION ENDS HERE
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 2: Complete the execute method
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    /**
+     * TODO: Create threads for deposits and withdrawals, then uncomment result code
+     */
     public ExerciseResponse execute() {
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION STARTS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        BankAccount account = new BankAccount(1000.0);
+        int numDeposits = 100;
+        int numWithdrawals = 50;
+        double depositAmount = 10.0;
+        double withdrawAmount = 10.0;
+        CountDownLatch latch = new CountDownLatch(2);
         
-        throw new NotImplementedException(
-            "Exercise 2 not implemented. Add synchronized blocks to the BankAccount class " +
-            "using a private lock object. Test with concurrent transactions."
-        );
-        
-        // TEMPLATE CODE:
-        //
-        // BankAccount account = new BankAccount(1000.0);
-        // int numDeposits = 100;
-        // int numWithdrawals = 50;
-        // double depositAmount = 10.0;
-        // double withdrawAmount = 10.0;
-        // 
-        // CountDownLatch latch = new CountDownLatch(2);
-        // 
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Create and run depositor and withdrawer threads
+        // ─────────────────────────────────────────────────────────────────────
         // Thread depositor = new Thread(() -> {
         //     for (int i = 0; i < numDeposits; i++) {
         //         account.deposit(depositAmount);
@@ -114,32 +117,84 @@ public class SynchronizationExercise2 {
         // depositor.start();
         // withdrawer.start();
         // latch.await();
-        // 
-        // double expectedBalance = 1000 + (numDeposits * depositAmount) - (numWithdrawals * withdrawAmount);
-        // double actualBalance = account.getBalance();
-        // 
-        // Map<String, Object> result = new HashMap<>();
-        // result.put("initialBalance", 1000.0);
-        // result.put("totalDeposited", numDeposits * depositAmount);
-        // result.put("totalWithdrawn", numWithdrawals * withdrawAmount);
-        // result.put("expectedBalance", expectedBalance);
-        // result.put("actualBalance", actualBalance);
-        // 
-        // boolean success = Math.abs(actualBalance - expectedBalance) < 0.01;
-        // 
-        // return new ExerciseResponse(...);
         
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION ENDS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        // Remove this after implementing:
+        throw new NotImplementedException(
+            "Exercise 2: Add 'private final Object lock = new Object();' field, " +
+            "wrap deposit/withdraw/getBalance in synchronized(lock) blocks, " +
+            "then create depositor and withdrawer threads. Finally, uncomment the result code."
+        );
+        
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Uncomment the code below after implementing
+        // ─────────────────────────────────────────────────────────────────────
+        /*
+        try {
+            double expectedBalance = 1000 + (numDeposits * depositAmount) - (numWithdrawals * withdrawAmount);
+            double actualBalance = account.getBalance();
+            
+            Map<String, Object> result = new HashMap<>();
+            result.put("initialBalance", 1000.0);
+            result.put("totalDeposited", numDeposits * depositAmount);
+            result.put("totalWithdrawn", numWithdrawals * withdrawAmount);
+            result.put("expectedBalance", expectedBalance);
+            result.put("actualBalance", actualBalance);
+            
+            boolean success = Math.abs(actualBalance - expectedBalance) < 0.01;
+            
+            return new ExerciseResponse(
+                "Synchronization Exercise 2",
+                "Use synchronized blocks for thread-safe bank account",
+                "INTERMEDIATE",
+                getHints(),
+                getCodeTemplate(),
+                result,
+                success,
+                success ? "Perfect! Your bank account is thread-safe with synchronized blocks!" 
+                        : "Race condition! Expected: " + expectedBalance + ", Got: " + actualBalance,
+                Arrays.asList("synchronized block", "lock object", "fine-grained locking")
+            );
+        } catch (Exception e) {
+            throw new NotImplementedException("Exercise 2 error: " + e.getMessage());
+        }
+        */
     }
 
     private List<String> getHints() {
         return Arrays.asList(
-            "HINT 1: private final Object lock = new Object();",
-            "HINT 2: synchronized(lock) { balance += amount; }",
-            "HINT 3: All three methods must use the SAME lock object",
-            "HINT 4: Use 'final' on the lock to prevent reassignment"
+            "HINT 1: Add field: private final Object lock = new Object();",
+            "HINT 2: In deposit(): synchronized(lock) { if (amount > 0) balance += amount; }",
+            "HINT 3: In withdraw(): synchronized(lock) { ... check and update balance ... }",
+            "HINT 4: In getBalance(): synchronized(lock) { return balance; }"
         );
+    }
+
+    private String getCodeTemplate() {
+        return """
+            public class BankAccount {
+                private double balance;
+                private final Object lock = new Object();
+                
+                public void deposit(double amount) {
+                    synchronized(lock) {
+                        if (amount > 0) balance += amount;
+                    }
+                }
+                
+                public boolean withdraw(double amount) {
+                    synchronized(lock) {
+                        if (amount > 0 && balance >= amount) {
+                            balance -= amount;
+                            return true;
+                        }
+                        return false;
+                    }
+                }
+                
+                public double getBalance() {
+                    synchronized(lock) { return balance; }
+                }
+            }
+            """;
     }
 }

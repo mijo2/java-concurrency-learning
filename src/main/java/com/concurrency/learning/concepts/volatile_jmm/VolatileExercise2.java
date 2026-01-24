@@ -63,17 +63,13 @@ public class VolatileExercise2 {
         }
 
         // TODO: Implement double-checked locking
+        // HINTS:
+        // - First check: if (instance == null) without lock
+        // - Then synchronized block on LazySingleton.class
+        // - Second check: if (instance == null) inside synchronized
+        // - Create instance inside the double-checked block
         public static LazySingleton getInstance() {
-            // if (instance == null) {                    // First check
-            //     synchronized (LazySingleton.class) {
-            //         if (instance == null) {            // Second check
-            //             instance = new LazySingleton();
-            //         }
-            //     }
-            // }
-            // return instance;
-            
-            return new LazySingleton();  // WRONG - creates new instance each time!
+            throw new UnsupportedOperationException("Implement double-checked locking pattern");
         }
 
         public long getCreationTime() {
@@ -90,53 +86,87 @@ public class VolatileExercise2 {
         }
     }
 
+    /**
+     * TODO: Complete the execute method
+     * 
+     * 1. Add 'volatile' keyword to the instance field in LazySingleton
+     * 2. Implement getInstance() with double-checked locking
+     * 3. Uncomment the thread creation and result code below
+     */
     public ExerciseResponse execute() {
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION STARTS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        LazySingleton.reset();
+        int numThreads = 10;
+        Set<Long> creationTimes = ConcurrentHashMap.newKeySet();
+        Set<String> creatorThreads = ConcurrentHashMap.newKeySet();
+        CountDownLatch latch = new CountDownLatch(numThreads);
         
-        throw new NotImplementedException(
-            "Exercise 2 not implemented. Implement double-checked locking pattern " +
-            "with volatile to create a thread-safe lazy singleton."
-        );
-        
-        // TEMPLATE CODE:
-        //
-        // LazySingleton.reset();
-        // 
-        // int numThreads = 10;
-        // Set<LazySingleton> instances = ConcurrentHashMap.newKeySet();
-        // CountDownLatch startLatch = new CountDownLatch(1);
-        // CountDownLatch doneLatch = new CountDownLatch(numThreads);
-        // 
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Uncomment the thread code below after implementing LazySingleton
+        // ─────────────────────────────────────────────────────────────────────
         // for (int i = 0; i < numThreads; i++) {
         //     new Thread(() -> {
-        //         try {
-        //             startLatch.await();  // All threads start together
-        //             LazySingleton singleton = LazySingleton.getInstance();
-        //             instances.add(singleton);
-        //         } catch (InterruptedException e) {
-        //             Thread.currentThread().interrupt();
-        //         } finally {
-        //             doneLatch.countDown();
-        //         }
-        //     }, "SingletonThread-" + i).start();
+        //         LazySingleton instance = LazySingleton.getInstance();
+        //         creationTimes.add(instance.getCreationTime());
+        //         creatorThreads.add(instance.getCreatorThread());
+        //         latch.countDown();
+        //     }, "Thread-" + i).start();
         // }
         // 
-        // startLatch.countDown();  // Release all threads
-        // doneLatch.await();
-        // 
-        // Map<String, Object> result = new HashMap<>();
-        // result.put("threadsUsed", numThreads);
-        // result.put("uniqueInstances", instances.size());
-        // result.put("creatorThread", instances.iterator().next().getCreatorThread());
-        // 
-        // boolean success = instances.size() == 1;  // Only one instance should exist
-        // 
-        // return new ExerciseResponse(...);
+        // try { latch.await(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
         
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION ENDS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        // Remove this line after implementing:
+        throw new NotImplementedException(
+            "Exercise 2: Add 'volatile' to the instance field, implement getInstance() with double-checked locking, " +
+            "then uncomment the thread code and result code below."
+        );
+        
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Uncomment the result code below after implementing
+        // ─────────────────────────────────────────────────────────────────────
+        /*
+        Map<String, Object> result = new HashMap<>();
+        result.put("threadsUsed", numThreads);
+        result.put("uniqueInstances", creationTimes.size());
+        result.put("creatorThreads", creatorThreads);
+        
+        boolean success = creationTimes.size() == 1;
+        
+        return new ExerciseResponse(
+            "Volatile Exercise 2",
+            "Implement double-checked locking singleton with volatile",
+            "INTERMEDIATE",
+            getHints(),
+            getCodeTemplate(),
+            result,
+            success,
+            success ? "Excellent! Only one instance created across all threads!" 
+                    : "Multiple instances created! Ensure volatile is used and double-check is correct.",
+            Arrays.asList("volatile", "double-checked locking", "singleton", "thread safety")
+        );
+        */
+    }
+
+    private List<String> getHints() {
+        return Arrays.asList(
+            "HINT 1: Add 'volatile' to the instance field: private static volatile LazySingleton instance",
+            "HINT 2: First check: if (instance == null) { synchronized block }",
+            "HINT 3: Inside synchronized: if (instance == null) { instance = new LazySingleton(); }",
+            "HINT 4: synchronized(LazySingleton.class) for class-level locking"
+        );
+    }
+
+    private String getCodeTemplate() {
+        return """
+            public static LazySingleton getInstance() {
+                if (instance == null) {                    // First check (no lock)
+                    synchronized (LazySingleton.class) {
+                        if (instance == null) {            // Second check (with lock)
+                            instance = new LazySingleton();
+                        }
+                    }
+                }
+                return instance;
+            }
+            """;
     }
 }
