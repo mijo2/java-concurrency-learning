@@ -23,13 +23,14 @@ import java.util.*;
  * ║  │ TERMINATED     │ Thread completed execution                             │ ║
  * ║  └────────────────┴───────────────────────────────────────────────────────┘ ║
  * ║                                                                               ║
- * ║  INSTRUCTIONS:                                                                ║
- * ║  1. Create a thread and capture its NEW state                                 ║
- * ║  2. Start the thread and observe RUNNABLE state                              ║
- * ║  3. Make the thread sleep to observe TIMED_WAITING state                     ║
- * ║  4. Wait for termination and observe TERMINATED state                        ║
+ * ║  YOUR TASK:                                                                   ║
+ * ║  1. Create a thread using lambda that sleeps for 100ms                       ║
+ * ║  2. Capture NEW state (before start) using thread.getState()                 ║
+ * ║  3. Call start(), wait briefly, capture TIMED_WAITING state                  ║
+ * ║  4. Call join(), then capture TERMINATED state                               ║
+ * ║  5. Uncomment the result/response code in execute()                          ║
  * ║                                                                               ║
- * ║  GOAL: Capture at least 3 different states in the statesObserved list        ║
+ * ║  GOAL: Add at least 3 different states to statesObserved list               ║
  * ║                                                                               ║
  * ╚══════════════════════════════════════════════════════════════════════════════╝
  */
@@ -38,116 +39,106 @@ public class ThreadExercise3 {
 
     private List<Thread.State> statesObserved = Collections.synchronizedList(new ArrayList<>());
 
-    /**
-     * TODO: Implement this method to observe thread lifecycle states
-     * 
-     * REQUIREMENTS:
-     * 1. Create a thread that sleeps for 100ms
-     * 2. Capture the NEW state before starting
-     * 3. Start the thread and capture RUNNABLE or TIMED_WAITING
-     * 4. Capture TERMINATED after completion
-     * 5. Store all observed states in statesObserved list
-     * 
-     * HELPFUL METHODS:
-     * - thread.getState() - returns current Thread.State
-     * - Thread.sleep(millis) - puts thread in TIMED_WAITING
-     * - thread.join() - waits for thread to complete
-     */
-    public ExerciseResponse execute() {
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION STARTS HERE
-        // ═══════════════════════════════════════════════════════════════════
+    // ═══════════════════════════════════════════════════════════════════════════
+    // IMPLEMENT THIS METHOD
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    public void captureThreadStates() throws InterruptedException {
+        statesObserved.clear();
         
+        // TODO: Create a thread with lambda that sleeps for 100ms
+        // TODO: Capture state using thread.getState() before start() - should be NEW
+        // TODO: Call start(), sleep briefly, capture state - should be TIMED_WAITING  
+        // TODO: Call join(), capture state - should be TERMINATED
+        // TODO: Add each captured state to statesObserved list
+    }
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // COMPLETE THE EXECUTE METHOD
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    public ExerciseResponse execute() {
+        // TODO: Call captureThreadStates() after implementing it
+        
+        // Remove this after implementing:
         throw new NotImplementedException(
-            "Exercise 3 not implemented. Create a thread and observe its lifecycle states: " +
-            "NEW -> RUNNABLE/TIMED_WAITING -> TERMINATED. Store states in statesObserved list."
+            "Exercise 3: Implement captureThreadStates() to create a thread, " +
+            "capture states using getState() before start(), during sleep, and after join(). " +
+            "Then uncomment the result code."
         );
         
-        // TEMPLATE CODE (uncomment and modify):
-        //
-        // statesObserved.clear();
-        //
-        // Thread sleepyThread = new Thread(() -> {
-        //     try {
-        //         Thread.sleep(100);  // This will cause TIMED_WAITING state
-        //     } catch (InterruptedException e) {
-        //         Thread.currentThread().interrupt();
-        //     }
-        // }, "SleepyThread");
-        //
-        // // Capture NEW state (before start)
-        // statesObserved.add(sleepyThread.getState());
-        //
-        // sleepyThread.start();
-        //
-        // // Give thread time to start and enter sleep
-        // Thread.sleep(10);
-        // statesObserved.add(sleepyThread.getState()); // Likely TIMED_WAITING
-        //
-        // sleepyThread.join();
-        //
-        // // Capture TERMINATED state (after completion)
-        // statesObserved.add(sleepyThread.getState());
-        //
-        // Map<String, Object> result = new HashMap<>();
-        // result.put("observedStates", statesObserved.stream().map(Enum::name).toList());
-        // result.put("uniqueStatesCount", new HashSet<>(statesObserved).size());
-        //
-        // boolean hasNew = statesObserved.contains(Thread.State.NEW);
-        // boolean hasTerminated = statesObserved.contains(Thread.State.TERMINATED);
-        // boolean success = hasNew && hasTerminated && statesObserved.size() >= 3;
-        //
-        // return new ExerciseResponse(
-        //     "Thread Exercise 3",
-        //     "Observe thread lifecycle states",
-        //     "INTERMEDIATE",
-        //     getHints(),
-        //     getCodeTemplate(),
-        //     result,
-        //     success,
-        //     success ? "Excellent! You understand thread lifecycle states!" 
-        //             : "Try to capture more states (NEW, TIMED_WAITING/RUNNABLE, TERMINATED)",
-        //     Arrays.asList("Thread.State", "getState()", "NEW", "RUNNABLE", "TIMED_WAITING", "TERMINATED")
-        // );
-        
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION ENDS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        // TODO: Uncomment the code below after implementing captureThreadStates()
+        /*
+        try {
+            if (statesObserved.isEmpty()) {
+                throw new NotImplementedException(
+                    "No states captured. Implement captureThreadStates() to observe thread lifecycle."
+                );
+            }
+            
+            Map<String, Object> result = new HashMap<>();
+            result.put("observedStates", statesObserved.stream().map(Enum::name).toList());
+            result.put("statesCount", statesObserved.size());
+            result.put("uniqueStatesCount", new HashSet<>(statesObserved).size());
+            
+            boolean hasNew = statesObserved.contains(Thread.State.NEW);
+            boolean hasTerminated = statesObserved.contains(Thread.State.TERMINATED);
+            boolean hasMiddleState = statesObserved.contains(Thread.State.TIMED_WAITING) 
+                                  || statesObserved.contains(Thread.State.RUNNABLE);
+            boolean success = hasNew && hasTerminated && hasMiddleState && statesObserved.size() >= 3;
+            
+            return new ExerciseResponse(
+                "Thread Exercise 3",
+                "Observe thread lifecycle states",
+                "INTERMEDIATE",
+                getHints(),
+                getCodeTemplate(),
+                result,
+                success,
+                success ? "Excellent! You understand thread lifecycle states!" 
+                        : "Capture at least 3 states: NEW, TIMED_WAITING, TERMINATED",
+                Arrays.asList("Thread.State", "getState()", "NEW", "TIMED_WAITING", "TERMINATED")
+            );
+        } catch (NotImplementedException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new NotImplementedException("Exercise 3 error: " + e.getMessage());
+        }
+        */
     }
 
     private List<String> getHints() {
         return Arrays.asList(
-            "HINT 1: Call getState() BEFORE calling start() to see NEW state",
-            "HINT 2: Thread.sleep(100) puts a thread in TIMED_WAITING state",
-            "HINT 3: After join() completes, thread is in TERMINATED state",
-            "HINT 4: Add a small delay after start() to capture TIMED_WAITING"
+            "HINT 1: Create thread: Thread thread = new Thread(() -> { Thread.sleep(100); });",
+            "HINT 2: Before start(): statesObserved.add(thread.getState()); // captures NEW",
+            "HINT 3: After start() and small sleep: statesObserved.add(thread.getState()); // TIMED_WAITING",
+            "HINT 4: After join(): statesObserved.add(thread.getState()); // TERMINATED"
         );
     }
 
     private String getCodeTemplate() {
         return """
-            statesObserved.clear();
+            public void captureThreadStates() throws InterruptedException {
+                statesObserved.clear();
+                
+                Thread thread = new Thread(() -> {
+                    try { Thread.sleep(100); } catch (InterruptedException e) { }
+                });
+                
+                statesObserved.add(thread.getState());  // NEW
+                thread.start();
+                Thread.sleep(10);
+                statesObserved.add(thread.getState());  // TIMED_WAITING
+                thread.join();
+                statesObserved.add(thread.getState());  // TERMINATED
+            }
             
-            Thread thread = new Thread(() -> {
-                try {
-                    Thread.sleep(100);  // Creates TIMED_WAITING state
-                } catch (InterruptedException e) {
-                    Thread.currentThread().interrupt();
-                }
-            });
-            
-            statesObserved.add(thread.getState());  // NEW
-            
-            thread.start();
-            Thread.sleep(10);  // Small delay to let thread enter sleep
-            statesObserved.add(thread.getState());  // TIMED_WAITING or RUNNABLE
-            
-            thread.join();
-            statesObserved.add(thread.getState());  // TERMINATED
+            // In execute():
+            captureThreadStates();
+            // Then uncomment the result code
             """;
     }
 
-    // Getter for testing
     public List<Thread.State> getStatesObserved() {
         return statesObserved;
     }

@@ -119,45 +119,31 @@ public class VirtualThreadsConceptExample {
     private Map<String, Object> executeLiveDemo() {
         Map<String, Object> result = new LinkedHashMap<>();
         
-        try {
-            // Demo: Create many virtual threads
-            int threadCount = 10000;
-            CountDownLatch latch = new CountDownLatch(threadCount);
-            long startTime = System.currentTimeMillis();
-            
-            for (int i = 0; i < threadCount; i++) {
-                Thread.ofVirtual().start(() -> {
-                    try {
-                        Thread.sleep(100);  // Simulate I/O
-                    } catch (InterruptedException e) {
-                        Thread.currentThread().interrupt();
-                    }
-                    latch.countDown();
-                });
-            }
-            
-            latch.await();
-            long duration = System.currentTimeMillis() - startTime;
-            
-            result.put("virtual_threads_created", threadCount);
-            result.put("each_thread_slept_ms", 100);
-            result.put("total_time_ms", duration);
-            result.put("effective_parallelism", threadCount * 100 / duration);
-            result.put("lesson", threadCount + " threads each sleeping 100ms completed in " + duration + "ms");
-            
-            // Check if current thread is virtual
-            Thread vThread = Thread.ofVirtual().start(() -> {});
-            vThread.join();
-            result.put("virtual_thread_isVirtual", true);
-            result.put("platform_thread_isVirtual", Thread.currentThread().isVirtual());
-            
-            result.put("success", true);
-            
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            result.put("error", e.getMessage());
-            result.put("success", false);
-        }
+        // Virtual Threads require Java 21+
+        // This demo shows what the output would look like
+        result.put("note", "Virtual Threads require Java 21+. This is a simulated demo.");
+        result.put("java_version_required", "21+");
+        result.put("current_java_version", System.getProperty("java.version"));
+        
+        result.put("simulated_demo", Map.of(
+            "virtual_threads_created", 10000,
+            "each_thread_slept_ms", 100,
+            "total_time_ms", "~150-300ms (with virtual threads)",
+            "platform_threads_comparison", "~10000+ ms (without virtual threads)",
+            "effective_parallelism", "Very high due to carrier thread unmounting"
+        ));
+        
+        result.put("key_apis", Arrays.asList(
+            "Thread.ofVirtual().start(() -> { ... })",
+            "Thread.ofVirtual().name(\"worker\").factory()",
+            "Executors.newVirtualThreadPerTaskExecutor()",
+            "Thread.currentThread().isVirtual()"
+        ));
+        
+        result.put("upgrade_instructions", 
+            "To run live demos, upgrade to Java 21+ and update pom.xml java.version to 21");
+        
+        result.put("success", true);
         
         return result;
     }

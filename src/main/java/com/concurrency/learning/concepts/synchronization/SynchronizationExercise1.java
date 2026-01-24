@@ -23,10 +23,12 @@ import java.util.concurrent.CountDownLatch;
  * ║  2. Add 1                                                                     ║
  * ║  3. Write new value                                                           ║
  * ║                                                                               ║
- * ║  INSTRUCTIONS:                                                                ║
- * ║  1. Complete the ThreadSafeCounter class                                      ║
- * ║  2. Make increment() and getCount() methods synchronized                     ║
- * ║  3. Verify the counter works correctly with multiple threads                 ║
+ * ║  YOUR TASK:                                                                   ║
+ * ║  1. Add 'synchronized' keyword to increment() method                         ║
+ * ║  2. Add 'synchronized' keyword to getCount() method                          ║
+ * ║  3. Implement the method bodies (count++ and return count)                   ║
+ * ║  4. In execute(), create threads that call increment()                       ║
+ * ║  5. Uncomment the result/response code in execute()                          ║
  * ║                                                                               ║
  * ║  EXPECTED: After 2 threads each incrementing 1000 times, count = 2000        ║
  * ║                                                                               ║
@@ -35,96 +37,109 @@ import java.util.concurrent.CountDownLatch;
 @Service
 public class SynchronizationExercise1 {
 
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 1: Fix this class - add 'synchronized' keyword to methods
+    // ═══════════════════════════════════════════════════════════════════════════
+
     /**
-     * TODO: Complete this class with synchronized methods
+     * TODO: Add 'synchronized' keyword to both methods
      * 
-     * REQUIREMENTS:
-     * 1. Add 'synchronized' keyword to increment() method
-     * 2. Add 'synchronized' keyword to getCount() method
-     * 3. Both methods must lock on the same monitor (this)
+     * 1. Change "public void increment()" to "public synchronized void increment()"
+     * 2. Implement increment(): count++
+     * 3. Change "public int getCount()" to "public synchronized int getCount()"
+     * 4. Implement getCount(): return count
      */
     public class ThreadSafeCounter {
         private int count = 0;
 
-        // TODO: Make this method synchronized
-        public void increment() {
-            count++;
+        // TODO: Add 'synchronized' keyword and implement
+        public void increment() {  // Add 'synchronized' here
+            // TODO: count++;
         }
 
-        // TODO: Make this method synchronized
-        public int getCount() {
-            return count;
+        // TODO: Add 'synchronized' keyword and implement
+        public int getCount() {  // Add 'synchronized' here
+            // TODO: return count;
+            return 0;
         }
     }
 
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 2: Complete the execute method
+    // ═══════════════════════════════════════════════════════════════════════════
+
     /**
-     * Executes the exercise by running multiple threads against the counter.
+     * TODO: Create threads that increment the counter, then uncomment result code
      */
     public ExerciseResponse execute() {
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION STARTS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        ThreadSafeCounter counter = new ThreadSafeCounter();
+        int numThreads = 2;
+        int incrementsPerThread = 1000;
+        int expectedCount = numThreads * incrementsPerThread;
+        CountDownLatch latch = new CountDownLatch(numThreads);
         
-        throw new NotImplementedException(
-            "Exercise 1 not implemented. Make the ThreadSafeCounter methods synchronized " +
-            "and verify thread safety with multiple threads. See docstring for details."
-        );
-        
-        // TEMPLATE CODE (uncomment and modify after making methods synchronized):
-        //
-        // ThreadSafeCounter counter = new ThreadSafeCounter();
-        // int numThreads = 2;
-        // int incrementsPerThread = 1000;
-        // CountDownLatch latch = new CountDownLatch(numThreads);
-        //
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Create and run threads that increment the counter
+        // ─────────────────────────────────────────────────────────────────────
         // Runnable task = () -> {
         //     for (int i = 0; i < incrementsPerThread; i++) {
         //         counter.increment();
         //     }
         //     latch.countDown();
         // };
-        //
+        // 
         // for (int i = 0; i < numThreads; i++) {
         //     new Thread(task, "CounterThread-" + i).start();
         // }
-        //
+        // 
         // latch.await();
-        //
-        // int expectedCount = numThreads * incrementsPerThread;
-        // int actualCount = counter.getCount();
-        //
-        // Map<String, Object> result = new HashMap<>();
-        // result.put("expectedCount", expectedCount);
-        // result.put("actualCount", actualCount);
-        // result.put("threadsUsed", numThreads);
-        // result.put("incrementsPerThread", incrementsPerThread);
-        //
-        // boolean success = actualCount == expectedCount;
-        //
-        // return new ExerciseResponse(
-        //     "Synchronization Exercise 1",
-        //     "Create a thread-safe counter using synchronized methods",
-        //     "BEGINNER",
-        //     getHints(),
-        //     getCodeTemplate(),
-        //     result,
-        //     success,
-        //     success ? "Perfect! Your counter is thread-safe!" 
-        //             : "Race condition detected! Did you add 'synchronized' to both methods?",
-        //     Arrays.asList("synchronized", "thread-safe", "monitor", "mutual exclusion")
-        // );
         
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION ENDS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        // Remove this after implementing:
+        throw new NotImplementedException(
+            "Exercise 1: Add 'synchronized' to increment() and getCount(), implement their bodies, " +
+            "then create threads that call increment(). Finally, uncomment the result code."
+        );
+        
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Uncomment the code below after implementing
+        // ─────────────────────────────────────────────────────────────────────
+        /*
+        try {
+            int actualCount = counter.getCount();
+            
+            Map<String, Object> result = new HashMap<>();
+            result.put("expectedCount", expectedCount);
+            result.put("actualCount", actualCount);
+            result.put("threadsUsed", numThreads);
+            result.put("incrementsPerThread", incrementsPerThread);
+            
+            boolean success = actualCount == expectedCount;
+            
+            return new ExerciseResponse(
+                "Synchronization Exercise 1",
+                "Create a thread-safe counter using synchronized methods",
+                "BEGINNER",
+                getHints(),
+                getCodeTemplate(),
+                result,
+                success,
+                success ? "Perfect! Your counter is thread-safe!" 
+                        : "Race condition detected! Expected: " + expectedCount + ", Got: " + actualCount,
+                Arrays.asList("synchronized", "thread-safe", "monitor", "mutual exclusion")
+            );
+        } catch (Exception e) {
+            throw new NotImplementedException("Exercise 1 error: " + e.getMessage());
+        }
+        */
     }
 
     private List<String> getHints() {
         return Arrays.asList(
-            "HINT 1: public synchronized void increment() { ... }",
-            "HINT 2: public synchronized int getCount() { ... }",
-            "HINT 3: Both methods must be synchronized on the same object",
-            "HINT 4: synchronized methods lock on 'this' by default"
+            "HINT 1: Add 'synchronized' keyword: public synchronized void increment()",
+            "HINT 2: Add 'synchronized' keyword: public synchronized int getCount()",
+            "HINT 3: In increment(): count++",
+            "HINT 4: In getCount(): return count",
+            "HINT 5: synchronized ensures only one thread executes the method at a time"
         );
     }
 
@@ -134,13 +149,25 @@ public class SynchronizationExercise1 {
                 private int count = 0;
                 
                 public synchronized void increment() {
-                    count++;  // Thread-safe with synchronized
+                    count++;
                 }
                 
                 public synchronized int getCount() {
-                    return count;  // Also synchronized for visibility
+                    return count;
                 }
             }
+            
+            // In execute():
+            Runnable task = () -> {
+                for (int i = 0; i < incrementsPerThread; i++) {
+                    counter.increment();
+                }
+                latch.countDown();
+            };
+            for (int i = 0; i < numThreads; i++) {
+                new Thread(task).start();
+            }
+            latch.await();
             """;
     }
 }

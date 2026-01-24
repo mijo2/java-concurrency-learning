@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
 
 /**
  * ╔══════════════════════════════════════════════════════════════════════════════╗
@@ -16,19 +17,17 @@ import java.util.concurrent.*;
  * ║  - Thread Pools (ExecutorService)                                            ║
  * ║  - Blocking Queues (for URL queue)                                           ║
  * ║  - Concurrent Collections (for visited URLs)                                 ║
- * ║  - CompletableFuture (for async fetching)                                   ║
  * ║                                                                               ║
- * ║  OBJECTIVE: Build a concurrent URL crawler that:                            ║
- * ║  1. Uses a BlockingQueue to store URLs to visit                             ║
- * ║  2. Uses ConcurrentHashSet to track visited URLs                            ║
- * ║  3. Uses ExecutorService to process URLs in parallel                        ║
- * ║  4. Extracts and queues new URLs from each page                             ║
- * ║  5. Respects a maximum depth limit                                           ║
+ * ║  YOUR TASK (look for the TODO sections below):                                ║
+ * ║  1. Create BlockingQueue to store URLs to visit                               ║
+ * ║  2. Create ConcurrentHashMap.newKeySet() for visited URLs                    ║
+ * ║  3. Create ExecutorService with 4 threads                                     ║
+ * ║  4. Implement crawl() to process URLs from queue                              ║
+ * ║  5. Track results in ConcurrentHashMap                                        ║
  * ║                                                                               ║
- * ║  RESTRICTIONS:                                                                ║
- * ║  - Maximum 10 concurrent fetches                                             ║
- * ║  - Maximum depth of 3 levels                                                  ║
- * ║  - Maximum 100 URLs total                                                     ║
+ * ║  CONSTRAINTS:                                                                  ║
+ * ║  - Maximum depth of 2 levels                                                   ║
+ * ║  - Maximum 50 URLs total                                                       ║
  * ║                                                                               ║
  * ╚══════════════════════════════════════════════════════════════════════════════╝
  */
@@ -45,52 +44,162 @@ public class IntegratedExercise1 {
         }
     }
 
+    // ═══════════════════════════════════════════════════════════════════════════
+    // YOUR IMPLEMENTATION STARTS HERE
+    // ═══════════════════════════════════════════════════════════════════════════
+
     /**
      * TODO: Implement the web crawler
      * 
-     * Components needed:
-     * 1. BlockingQueue<CrawlTask> urlQueue - URLs to crawl
-     * 2. Set<String> visitedUrls - ConcurrentHashMap.newKeySet() for thread safety
-     * 3. ExecutorService - Fixed thread pool with 10 threads
-     * 4. ConcurrentHashMap<String, List<String>> results - crawl results
+     * Add these fields:
+     * - BlockingQueue<CrawlTask> urlQueue = new LinkedBlockingQueue<>()
+     * - Set<String> visitedUrls = ConcurrentHashMap.newKeySet()
+     * - ConcurrentHashMap<String, List<String>> results = new ConcurrentHashMap<>()
+     * - AtomicInteger crawledCount = new AtomicInteger(0)
+     * - int maxDepth = 2
+     * - int maxUrls = 50
      */
     public class WebCrawler {
-        // private final BlockingQueue<CrawlTask> urlQueue = new LinkedBlockingQueue<>();
-        // private final Set<String> visitedUrls = ConcurrentHashMap.newKeySet();
-        // private final ConcurrentHashMap<String, List<String>> results = new ConcurrentHashMap<>();
-        // private final ExecutorService executor = Executors.newFixedThreadPool(10);
-        // private final int maxDepth = 3;
-        // private final int maxUrls = 100;
+        // TODO: Add the fields described above
+        
+        private final ConcurrentHashMap<String, List<String>> results = new ConcurrentHashMap<>();
+        private final AtomicInteger crawledCount = new AtomicInteger(0);
 
+        /**
+         * TODO: Implement the crawl method
+         * 
+         * Algorithm:
+         * 1. Add startUrl to urlQueue with depth 0
+         * 2. Mark startUrl as visited
+         * 3. Create worker threads that:
+         *    - Poll from queue with timeout
+         *    - Check depth and urlCount limits
+         *    - Call fetchAndExtract(url)
+         *    - Add new URLs to queue if not visited
+         *    - Store results
+         * 4. Wait for completion
+         */
         public void crawl(String startUrl) {
-            // TODO: Implement
-            // 1. Add startUrl to queue with depth 0
-            // 2. Submit worker tasks to executor
-            // 3. Each worker takes URL from queue, fetches, extracts links
-            // 4. Add new URLs to queue if not visited and under depth limit
-            // 5. Shutdown when queue is empty and no active tasks
-            
-            throw new NotImplementedException(
-                "Implement concurrent web crawler using ExecutorService, BlockingQueue, and ConcurrentHashMap"
-            );
+            // TODO: Implement concurrent crawling
         }
 
-        public void shutdown() {
-            // executor.shutdown();
+        public ConcurrentHashMap<String, List<String>> getResults() {
+            return results;
+        }
+
+        public int getCrawledCount() {
+            return crawledCount.get();
         }
 
         // Simulates fetching a URL and returning child links
         private List<String> fetchAndExtract(String url) {
-            try { Thread.sleep(100); } catch (InterruptedException e) {}
-            // Simulate found links
-            return List.of(url + "/page1", url + "/page2");
+            try { Thread.sleep(10); } catch (InterruptedException e) {}
+            crawledCount.incrementAndGet();
+            List<String> links = List.of(url + "/link1", url + "/link2");
+            results.put(url, links);
+            return links;
         }
     }
 
+    // ═══════════════════════════════════════════════════════════════════════════
+    // YOUR IMPLEMENTATION ENDS HERE
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    /**
+     * TODO: Complete the execute method
+     * 
+     * 1. Add BlockingQueue<CrawlTask> and Set<String> (ConcurrentHashMap.newKeySet()) to WebCrawler
+     * 2. Create ExecutorService with fixed thread pool
+     * 3. Implement crawl() to submit worker tasks
+     * 4. Workers poll from queue, fetch URLs, add new links
+     * 5. Uncomment the code below
+     */
     public ExerciseResponse execute() {
+        WebCrawler crawler = new WebCrawler();
+        String startUrl = "http://example.com";
+        
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Uncomment the code below after implementing crawl()
+        // ─────────────────────────────────────────────────────────────────────
+        // crawler.crawl(startUrl);
+        // try { Thread.sleep(500); } catch (InterruptedException e) {}
+        
+        // Remove this line after implementing:
         throw new NotImplementedException(
-            "Integrated Exercise 1 not implemented. Build a concurrent web crawler " +
-            "using ExecutorService, BlockingQueue, and ConcurrentHashMap."
+            "Integrated Exercise 1: Implement crawl() with BlockingQueue for URLs, " +
+            "ConcurrentHashMap.newKeySet() for visited URLs, ExecutorService for workers. " +
+            "Then uncomment the code below."
         );
+        
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Uncomment the result code below after implementing
+        // ─────────────────────────────────────────────────────────────────────
+        /*
+        Map<String, Object> result = new HashMap<>();
+        result.put("startUrl", startUrl);
+        result.put("urlsCrawled", crawler.getCrawledCount());
+        result.put("resultsCount", crawler.getResults().size());
+        
+        boolean success = crawler.getCrawledCount() > 0 && crawler.getResults().size() > 0;
+        
+        return new ExerciseResponse(
+            "Integrated Exercise 1",
+            "Build a concurrent web crawler",
+            "ADVANCED",
+            getHints(),
+            getCodeTemplate(),
+            result,
+            success,
+            success ? "Web crawler is working!" 
+                    : "Crawler not functioning. Check implementation.",
+            Arrays.asList("ExecutorService", "BlockingQueue", "ConcurrentHashMap", "web crawler")
+        );
+        */
+    }
+
+    private List<String> getHints() {
+        return Arrays.asList(
+            "HINT 1: BlockingQueue<CrawlTask> urlQueue = new LinkedBlockingQueue<>();",
+            "HINT 2: Set<String> visitedUrls = ConcurrentHashMap.newKeySet();",
+            "HINT 3: ExecutorService executor = Executors.newFixedThreadPool(4);",
+            "HINT 4: Use urlQueue.offer(task) and urlQueue.poll(100, TimeUnit.MILLISECONDS)",
+            "HINT 5: Check if (visitedUrls.add(url)) to atomically check and add"
+        );
+    }
+
+    private String getCodeTemplate() {
+        return """
+            public void crawl(String startUrl) {
+                BlockingQueue<CrawlTask> urlQueue = new LinkedBlockingQueue<>();
+                Set<String> visitedUrls = ConcurrentHashMap.newKeySet();
+                ExecutorService executor = Executors.newFixedThreadPool(4);
+                
+                visitedUrls.add(startUrl);
+                urlQueue.offer(new CrawlTask(startUrl, 0));
+                
+                for (int i = 0; i < 4; i++) {
+                    executor.submit(() -> {
+                        while (true) {
+                            try {
+                                CrawlTask task = urlQueue.poll(200, TimeUnit.MILLISECONDS);
+                                if (task == null) break;
+                                if (task.depth >= 2 || crawledCount.get() >= 50) continue;
+                                
+                                List<String> links = fetchAndExtract(task.url);
+                                for (String link : links) {
+                                    if (visitedUrls.add(link)) {
+                                        urlQueue.offer(new CrawlTask(link, task.depth + 1));
+                                    }
+                                }
+                            } catch (InterruptedException e) { break; }
+                        }
+                    });
+                }
+                
+                executor.shutdown();
+                try { executor.awaitTermination(5, TimeUnit.SECONDS); }
+                catch (InterruptedException e) {}
+            }
+            """;
     }
 }

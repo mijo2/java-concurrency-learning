@@ -30,50 +30,134 @@ import java.util.concurrent.locks.ReentrantLock;
 @Service  
 public class LocksExercise1 {
 
+    // ═══════════════════════════════════════════════════════════════════════════
+    // YOUR IMPLEMENTATION STARTS HERE
+    // ═══════════════════════════════════════════════════════════════════════════
+
     public class TimedResourceManager {
-        // TODO: Create a ReentrantLock
-        // private final ReentrantLock lock = new ReentrantLock();
+        // TODO: Add a ReentrantLock field
+        private final ReentrantLock lock = new ReentrantLock();
         private int accessCount = 0;
         private List<String> accessLog = Collections.synchronizedList(new ArrayList<>());
 
         /**
-         * TODO: Implement this method
+         * TODO: Implement using tryLock(timeout, unit)
          * 
-         * Try to access the resource with a timeout.
-         * If lock is acquired within timeout, increment accessCount and return true.
-         * If timeout expires, log the failure and return false.
-         * 
-         * @param timeout maximum time to wait
-         * @param unit time unit
-         * @return true if accessed, false if timeout
+         * Steps:
+         * 1. Call lock.tryLock(timeout, unit)
+         * 2. If returns true: increment accessCount, log success, return true
+         * 3. If returns false: log timeout, return false
+         * 4. IMPORTANT: Always call lock.unlock() in finally block!
          */
         public boolean accessResource(long timeout, TimeUnit unit) throws InterruptedException {
-            // TODO: Implement using tryLock(timeout, unit)
-            // if (lock.tryLock(timeout, unit)) {
-            //     try {
-            //         accessCount++;
-            //         accessLog.add(Thread.currentThread().getName() + " acquired lock");
-            //         Thread.sleep(100);  // Simulate work
-            //         return true;
-            //     } finally {
-            //         lock.unlock();
-            //     }
-            // } else {
-            //     accessLog.add(Thread.currentThread().getName() + " timeout waiting for lock");
-            //     return false;
-            // }
-            
-            throw new NotImplementedException("Implement tryLock with timeout");
+            // TODO: Use tryLock and remember to unlock in finally!
+            return false;
         }
 
         public int getAccessCount() { return accessCount; }
         public List<String> getAccessLog() { return accessLog; }
+        public ReentrantLock getLock() { return lock; }
     }
 
+    // ═══════════════════════════════════════════════════════════════════════════
+    // YOUR IMPLEMENTATION ENDS HERE
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 2: Complete the execute method
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    /**
+     * TODO: Test the resource manager by calling accessResource()
+     * 
+     * 1. Call manager.accessResource(100, TimeUnit.MILLISECONDS)
+     * 2. Test with a locked resource from another thread
+     * 3. Uncomment the result code
+     */
     public ExerciseResponse execute() {
+        TimedResourceManager manager = new TimedResourceManager();
+        
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Test the access resource method
+        // ─────────────────────────────────────────────────────────────────────
+        // boolean result1 = manager.accessResource(100, TimeUnit.MILLISECONDS);
+        // 
+        // // Test 2: Hold lock and try from another thread (should timeout)
+        // manager.getLock().lock();
+        // try {
+        //     Thread testThread = new Thread(() -> {
+        //         try {
+        //             manager.accessResource(50, TimeUnit.MILLISECONDS);
+        //         } catch (InterruptedException e) {
+        //             Thread.currentThread().interrupt();
+        //         }
+        //     });
+        //     testThread.start();
+        //     testThread.join();
+        // } finally {
+        //     manager.getLock().unlock();
+        // }
+        
+        // Remove this after implementing:
         throw new NotImplementedException(
-            "Exercise 1 not implemented. Create a TimedResourceManager that uses " +
-            "ReentrantLock.tryLock() with timeout to avoid indefinite waiting."
+            "Exercise 1: Implement accessResource() using tryLock(timeout, unit), " +
+            "then test it by calling the method. Finally, uncomment the result code."
         );
+        
+        // ─────────────────────────────────────────────────────────────────────
+        // TODO: Uncomment the code below after implementing
+        // ─────────────────────────────────────────────────────────────────────
+        /*
+        try {
+            Map<String, Object> result = new HashMap<>();
+            result.put("accessCount", manager.getAccessCount());
+            result.put("accessLog", manager.getAccessLog());
+            
+            boolean success = manager.getAccessCount() >= 1;
+            
+            return new ExerciseResponse(
+                "Locks Exercise 1",
+                "Use ReentrantLock.tryLock() with timeout",
+                "INTERMEDIATE",
+                getHints(),
+                getCodeTemplate(),
+                result,
+                success,
+                success ? "Great! You've implemented tryLock with timeout!" 
+                        : "tryLock should return true when lock is available",
+                Arrays.asList("ReentrantLock", "tryLock", "timeout", "finally")
+            );
+        } catch (Exception e) {
+            throw new NotImplementedException("Exercise 1 error: " + e.getMessage());
+        }
+        */
+    }
+
+    private List<String> getHints() {
+        return Arrays.asList(
+            "HINT 1: if (lock.tryLock(timeout, unit)) { try { ... } finally { lock.unlock(); } }",
+            "HINT 2: Inside try block: accessCount++; accessLog.add(...); return true;",
+            "HINT 3: If tryLock returns false: accessLog.add(\"timeout\"); return false;",
+            "HINT 4: NEVER forget to unlock in finally block!"
+        );
+    }
+
+    private String getCodeTemplate() {
+        return """
+            public boolean accessResource(long timeout, TimeUnit unit) throws InterruptedException {
+                if (lock.tryLock(timeout, unit)) {
+                    try {
+                        accessCount++;
+                        accessLog.add(Thread.currentThread().getName() + " acquired lock");
+                        return true;
+                    } finally {
+                        lock.unlock();
+                    }
+                } else {
+                    accessLog.add(Thread.currentThread().getName() + " timeout");
+                    return false;
+                }
+            }
+            """;
     }
 }

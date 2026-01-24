@@ -11,21 +11,14 @@ import java.util.*;
  * ║                 EXERCISE 1: CREATE A THREAD BY EXTENDING THREAD              ║
  * ╠══════════════════════════════════════════════════════════════════════════════╣
  * ║                                                                               ║
- * ║  OBJECTIVE: Create a custom thread class that prints numbers 1 to 5          ║
+ * ║  OBJECTIVE: Create a custom thread class that adds numbers 1 to 5 to a list  ║
  * ║                                                                               ║
- * ║  INSTRUCTIONS:                                                                ║
- * ║  1. Complete the CounterThread inner class by extending Thread                ║
- * ║  2. Override the run() method to print numbers 1 to 5                         ║
- * ║  3. Create an instance and start the thread                                   ║
- * ║  4. Wait for the thread to complete using join()                              ║
- * ║                                                                               ║
- * ║  HINTS:                                                                       ║
- * ║  - Use 'extends Thread' to inherit from Thread class                          ║
- * ║  - Override run() method with @Override annotation                            ║
- * ║  - Use start() method to begin thread execution                               ║
- * ║  - Use join() to wait for thread completion                                   ║
- * ║                                                                               ║
- * ║  EXPECTED OUTPUT: Thread should print numbers 1-5 and complete successfully  ║
+ * ║  YOUR TASK:                                                                   ║
+ * ║  1. Make CounterThread extend Thread (add "extends Thread")                   ║
+ * ║  2. Add @Override annotation and implement run() method                       ║
+ * ║  3. In run(), loop from 1 to 5 and add each number to printedNumbers         ║
+ * ║  4. In execute(), create thread, call start() and join()                     ║
+ * ║  5. Uncomment the result/response code in execute()                          ║
  * ║                                                                               ║
  * ╚══════════════════════════════════════════════════════════════════════════════╝
  */
@@ -34,80 +27,63 @@ public class ThreadExercise1 {
 
     private List<Integer> printedNumbers = Collections.synchronizedList(new ArrayList<>());
 
-    /**
-     * TODO: Complete this inner class
-     * 
-     * TASK: Create a thread that counts from 1 to 5
-     * 
-     * STEP 1: Make this class extend Thread
-     * STEP 2: Override the run() method
-     * STEP 3: In run(), loop from 1 to 5 and add each number to printedNumbers
-     */
-    class CounterThread /* TODO: extends Thread */ {
-        
-        // TODO: Override run() method
-        // Hint: Use printedNumbers.add(i) to record each number
-        
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 1: Fix this class - add "extends Thread" and implement run()
+    // ═══════════════════════════════════════════════════════════════════════════
+
+    class CounterThread { // TODO: Add "extends Thread" here
+        // TODO: Override the run() method and add numbers 1-5 to printedNumbers list
     }
 
-    /**
-     * Executes the exercise.
-     * 
-     * TODO: Implement this method to:
-     * 1. Create an instance of CounterThread
-     * 2. Start the thread
-     * 3. Join the thread (wait for completion)
-     * 4. Return the result
-     */
+    // ═══════════════════════════════════════════════════════════════════════════
+    // STEP 2: Complete the execute method
+    // ═══════════════════════════════════════════════════════════════════════════
+
     public ExerciseResponse execute() {
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION STARTS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        printedNumbers.clear();
         
-        // TODO: Remove this exception and implement the exercise
+        // TODO: Create a CounterThread instance, call .start() and .join() methods
+        
+        // Remove this line after implementing:
         throw new NotImplementedException(
-            "Exercise 1 not implemented. Create a CounterThread that extends Thread " +
-            "and prints numbers 1 to 5. See the docstring above for hints."
+            "Exercise 1: Add 'extends Thread' to CounterThread, implement run(), " +
+            "then create, start(), and join() the thread. Finally, uncomment the result code."
         );
         
-        // TEMPLATE CODE (uncomment and modify):
-        // 
-        // printedNumbers.clear();
-        // 
-        // CounterThread counterThread = new CounterThread();
-        // counterThread.start();
-        // counterThread.join();
-        // 
-        // Map<String, Object> result = new HashMap<>();
-        // result.put("printedNumbers", new ArrayList<>(printedNumbers));
-        // result.put("threadName", counterThread.getName());
-        // result.put("finalState", counterThread.getState().toString());
-        // 
-        // boolean success = printedNumbers.equals(Arrays.asList(1, 2, 3, 4, 5));
-        // 
-        // return new ExerciseResponse(
-        //     "Thread Exercise 1",
-        //     "Create a thread by extending Thread class",
-        //     "BEGINNER",
-        //     getHints(),
-        //     getCodeTemplate(),
-        //     result,
-        //     success,
-        //     success ? "Excellent! You've created your first thread!" : "Numbers should be 1-5 in order",
-        //     Arrays.asList("Thread", "extends Thread", "run()", "start()", "join()")
-        // );
-        
-        // ═══════════════════════════════════════════════════════════════════
-        // YOUR IMPLEMENTATION ENDS HERE
-        // ═══════════════════════════════════════════════════════════════════
+        // TODO: Uncomment the code below after implementing
+        /*
+        try {
+            Map<String, Object> result = new HashMap<>();
+            result.put("printedNumbers", new ArrayList<>(printedNumbers));
+            result.put("threadName", counterThread.getName());
+            result.put("finalState", counterThread.getState().toString());
+            
+            boolean success = printedNumbers.equals(Arrays.asList(1, 2, 3, 4, 5));
+            
+            return new ExerciseResponse(
+                "Thread Exercise 1",
+                "Create a thread by extending Thread class",
+                "BEGINNER",
+                getHints(),
+                getCodeTemplate(),
+                result,
+                success,
+                success ? "Excellent! You've created your first thread!" 
+                        : "Numbers should be 1, 2, 3, 4, 5 in order. Got: " + printedNumbers,
+                Arrays.asList("Thread", "extends Thread", "run()", "start()", "join()")
+            );
+        } catch (Exception e) {
+            throw new NotImplementedException("Exercise 1 error: " + e.getMessage());
+        }
+        */
     }
 
     private List<String> getHints() {
         return Arrays.asList(
-            "HINT 1: class CounterThread extends Thread { ... }",
-            "HINT 2: @Override public void run() { for(int i = 1; i <= 5; i++) { ... } }",
-            "HINT 3: Use printedNumbers.add(i) inside the loop",
-            "HINT 4: CounterThread t = new CounterThread(); t.start(); t.join();"
+            "HINT 1: Change 'class CounterThread' to 'class CounterThread extends Thread'",
+            "HINT 2: Add '@Override public void run() { ... }' method inside CounterThread",
+            "HINT 3: Inside run(): for (int i = 1; i <= 5; i++) { printedNumbers.add(i); }",
+            "HINT 4: In execute(): counterThread.start(); then counterThread.join();"
         );
     }
 
@@ -118,19 +94,17 @@ public class ThreadExercise1 {
                 public void run() {
                     for (int i = 1; i <= 5; i++) {
                         printedNumbers.add(i);
-                        System.out.println("Count: " + i);
                     }
                 }
             }
             
             // In execute():
             CounterThread counterThread = new CounterThread();
-            counterThread.start();  // Don't call run() directly!
-            counterThread.join();   // Wait for completion
+            counterThread.start();
+            counterThread.join();
             """;
     }
 
-    // Getter for testing
     public List<Integer> getPrintedNumbers() {
         return printedNumbers;
     }
